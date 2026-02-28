@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>معتز ❤️ مريم</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;700;900&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rose: #c9415b;
+    --deep-rose: #8b1a2f;
+    --blush: #f7d6df;
+    --cream: #fff8f0;
+    --gold: #c9913a;
+    --dark: #1a0a0f;
+    --success: #4CAF50;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Tajawal', sans-serif;
+    background: var(--dark);
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  /* ============ STARS ============ */
+  .stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle var(--d) ease-in-out infinite alternate;
+    opacity: 0;
+  }
+  @keyframes twinkle {
+    0% { opacity: 0; transform: scale(1); }
+    100% { opacity: 0.9; transform: scale(1.5); }
+  }
+
+  /* ============ PASSWORD PAGE ============ */
+  #password-page {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(ellipse at center, #2a0a18 0%, #0d0007 100%);
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+  }
+  #password-page.hidden {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .lock-card {
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    padding: 60px 50px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(201,65,91,0.3);
+    border-radius: 30px;
+    backdrop-filter: blur(20px);
+    max-width: 420px;
+    width: 90%;
+    box-shadow: 0 0 80px rgba(201,65,91,0.15), inset 0 0 30px rgba(201,65,91,0.05);
+    animation: float 4s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+
+  .lock-icon {
+    font-size: 64px;
+    display: block;
+    margin-bottom: 20px;
+    animation: pulse-heart 1.5s ease-in-out infinite;
+  }
+  @keyframes pulse-heart {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+  }
+
+  .lock-title {
+    font-family: 'Amiri', serif;
+    font-size: 2rem;
+    color: var(--blush);
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+  }
+  .lock-subtitle {
+    color: rgba(247,214,223,0.5);
+    font-size: 0.95rem;
+    margin-bottom: 40px;
+    line-height: 1.7;
+  }
+
+  .password-input {
+    width: 100%;
+    padding: 16px 24px;
+    font-size: 1.4rem;
+    letter-spacing: 12px;
+    text-align: center;
+    background: rgba(255,255,255,0.07);
+    border: 2px solid rgba(201,65,91,0.4);
+    border-radius: 50px;
+    color: var(--blush);
+    font-family: 'Tajawal', sans-serif;
+    outline: none;
+    transition: all 0.3s;
+    margin-bottom: 20px;
+  }
+  .password-input:focus {
+    border-color: var(--rose);
+    background: rgba(201,65,91,0.1);
+    box-shadow: 0 0 20px rgba(201,65,91,0.2);
+  }
+  .password-input::placeholder {
+    letter-spacing: 3px;
+    font-size: 0.9rem;
+    color: rgba(247,214,223,0.3);
+  }
+
+  .enter-btn {
+    width: 100%;
+    padding: 16px;
+    font-size: 1.1rem;
+    font-family: 'Tajawal', sans-serif;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--rose), var(--deep-rose));
+    color: white;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s;
+    letter-spacing: 1px;
+    position: relative;
+    overflow: hidden;
+  }
+  .enter-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.2), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .enter-btn:hover::before { opacity: 1; }
+  .enter-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(201,65,91,0.4); }
+  .enter-btn:active { transform: translateY(0); }
+
+  .error-msg {
+    color: #ff8fa3;
+    font-size: 0.9rem;
+    margin-top: 12px;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .error-msg.show { opacity: 1; }
+
+  .rose-decorations {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: 30px;
+    pointer-events: none;
+  }
+  .petal {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: var(--rose);
+    border-radius: 50% 0 50% 0;
+    opacity: 0.3;
+    animation: drift var(--d) linear infinite;
+  }
+  @keyframes drift {
+    0% { transform: translateY(-20px) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.3; }
+    90% { opacity: 0.3; }
+    100% { transform: translateY(420px) rotate(360deg); opacity: 0; }
+  }
+
+  /* ============ MAIN CONTENT ============ */
+  #main-content {
+    display: none;
+    background: var(--cream);
+    min-height: 100vh;
+  }
+  #main-content.visible { display: block; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(160deg, #0d0007 0%, #2a0a18 40%, #3d0e1e 70%, #1a0508 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    padding: 60px 20px;
+  }
+
+  .hero-bg-circle {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,65,91,0.15), transparent 70%);
+    animation: expand 6s ease-in-out infinite;
+  }
+  .hero-bg-circle:nth-child(1) { width: 600px; height: 600px; top: 50%; left: 50%; transform: translate(-50%,-50%); }
+  .hero-bg-circle:nth-child(2) { width: 400px; height: 400px; top: 50%; left: 50%; transform: translate(-50%,-50%); animation-delay: 2s; }
+  @keyframes expand {
+    0%,100% { transform: translate(-50%,-50%) scale(1); opacity: 0.5; }
+    50% { transform: translate(-50%,-50%) scale(1.2); opacity: 1; }
+  }
+
+  .hero-content { position: relative; z-index: 2; }
+
+  .hero-hearts {
+    font-size: 3rem;
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin-bottom: 30px;
+    animation: hero-hearts-pulse 2s ease-in-out infinite;
+  }
+  @keyframes hero-hearts-pulse {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+  }
+
+  .hero-names {
+    font-family: 'Amiri', serif;
+    font-size: clamp(3rem, 8vw, 6rem);
+    color: white;
+    line-height: 1.1;
+    margin-bottom: 30px;
+    text-shadow: 0 0 60px rgba(201,65,91,0.8);
+  }
+  .hero-names .name-moataz { color: var(--blush); }
+  .hero-names .ampersand {
+    color: var(--rose);
+    font-size: 0.7em;
+    display: block;
+    animation: pulse-heart 1.5s ease-in-out infinite;
+  }
+  .hero-names .name-mariam { color: #ffd6e0; }
+
+  .hero-tagline {
+    font-family: 'Amiri', serif;
+    font-style: italic;
+    font-size: clamp(1.1rem, 3vw, 1.6rem);
+    color: rgba(247,214,223,0.75);
+    max-width: 600px;
+    line-height: 1.8;
+    margin: 0 auto;
+  }
+
+  .scroll-down {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(247,214,223,0.5);
+    font-size: 2rem;
+    animation: bounce 2s ease-in-out infinite;
+    cursor: pointer;
+    z-index: 2;
+  }
+  @keyframes bounce {
+    0%,100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(10px); }
+  }
+
+  /* ============ SECTIONS ============ */
+  .section {
+    padding: 100px 20px;
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .section-label {
+    font-size: 0.85rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 16px;
+    font-weight: 700;
+  }
+
+  .section-title {
+    font-family: 'Amiri', serif;
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    color: var(--dark);
+    margin-bottom: 50px;
+    line-height: 1.3;
+  }
+
+  /* DIVIDER */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    justify-content: center;
+    margin: 10px auto 50px;
+    width: 300px;
+  }
+  .divider-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--rose), transparent);
+  }
+  .divider-heart { color: var(--rose); font-size: 1rem; }
+
+  /* LOVE CARDS */
+  .love-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+    margin-top: 20px;
+  }
+
+  .love-card {
+    background: white;
+    border-radius: 24px;
+    padding: 40px 30px;
+    box-shadow: 0 10px 40px rgba(139,26,47,0.08);
+    border: 1px solid rgba(201,65,91,0.1);
+    transition: all 0.4s;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+  }
+  .love-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(to right, var(--rose), var(--gold), var(--rose));
+    transform: scaleX(0);
+    transition: transform 0.4s;
+  }
+  .love-card:hover::before { transform: scaleX(1); }
+  .love-card:hover { transform: translateY(-8px); box-shadow: 0 25px 60px rgba(139,26,47,0.15); }
+
+  .love-card-icon { font-size: 2.5rem; margin-bottom: 16px; display: block; }
+  .love-card-title {
+    font-family: 'Amiri', serif;
+    font-size: 1.4rem;
+    color: var(--deep-rose);
+    margin-bottom: 12px;
+  }
+  .love-card-text {
+    color: #5a3040;
+    font-size: 1.05rem;
+    line-height: 1.9;
+  }
+
+  /* DARK SECTION */
+  .dark-section {
+    background: linear-gradient(135deg, #1a0a0f 0%, #2a0a18 50%, #1a0a0f 100%);
+    padding: 120px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .dark-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c9415b' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .dark-section .section-title { color: white; }
+  .dark-section .section-label { color: var(--gold); }
+
+  .big-quote {
+    font-family: 'Amiri', serif;
+    font-style: italic;
+    font-size: clamp(1.4rem, 4vw, 2.2rem);
+    color: rgba(247,214,223,0.9);
+    max-width: 750px;
+    margin: 0 auto 40px;
+    line-height: 1.9;
+    position: relative;
+    z-index: 1;
+  }
+  .big-quote::before {
+    content: '❝';
+    font-size: 5rem;
+    color: rgba(201,65,91,0.2);
+    position: absolute;
+    top: -30px;
+    right: -20px;
+    font-style: normal;
+    line-height: 1;
+  }
+
+  /* PROMISES SECTION */
+  .promises-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    text-align: right;
+    margin-top: 20px;
+  }
+  .promise-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    background: white;
+    padding: 25px 30px;
+    border-radius: 18px;
+    box-shadow: 0 5px 25px rgba(139,26,47,0.07);
+    transition: all 0.3s;
+    border-right: 4px solid var(--rose);
+  }
+  .promise-item:hover { transform: translateX(-6px); box-shadow: 0 10px 35px rgba(139,26,47,0.12); }
+  .promise-number {
+    background: linear-gradient(135deg, var(--rose), var(--deep-rose));
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    flex-shrink: 0;
+    font-size: 1rem;
+  }
+  .promise-text {
+    color: #4a2030;
+    font-size: 1.1rem;
+    line-height: 1.9;
+    font-family: 'Amiri', serif;
+  }
+
+  /* ========== NEW MESSAGE SECTION ========== */
+  .message-section {
+    background: linear-gradient(145deg, #fff0f5 0%, #ffe4e9 100%);
+    padding: 80px 20px;
+    border-top: 3px solid var(--rose);
+    border-bottom: 3px solid var(--rose);
+    box-shadow: inset 0 0 30px rgba(201,65,91,0.1);
+  }
+  .message-container {
+    max-width: 700px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    border-radius: 40px;
+    padding: 40px;
+    border: 2px solid rgba(201,65,91,0.3);
+    box-shadow: 0 20px 50px rgba(139,26,47,0.15);
+  }
+  .message-title {
+    font-family: 'Amiri', serif;
+    font-size: 2.2rem;
+    color: var(--deep-rose);
+    margin-bottom: 15px;
+  }
+  .message-sub {
+    color: #7a4b5a;
+    margin-bottom: 35px;
+    font-size: 1.1rem;
+  }
+  .message-textarea {
+    width: 100%;
+    padding: 20px;
+    font-size: 1.2rem;
+    border: 2px solid rgba(201,65,91,0.2);
+    border-radius: 25px;
+    background: white;
+    font-family: 'Amiri', serif;
+    resize: vertical;
+    min-height: 150px;
+    margin-bottom: 25px;
+    transition: all 0.3s;
+    outline: none;
+  }
+  .message-textarea:focus {
+    border-color: var(--rose);
+    box-shadow: 0 0 20px rgba(201,65,91,0.2);
+  }
+  .send-btn {
+    background: linear-gradient(135deg, var(--rose), var(--deep-rose));
+    color: white;
+    border: none;
+    padding: 16px 45px;
+    font-size: 1.3rem;
+    border-radius: 60px;
+    cursor: pointer;
+    font-family: 'Tajawal', sans-serif;
+    font-weight: 700;
+    letter-spacing: 1px;
+    transition: all 0.3s;
+    box-shadow: 0 8px 25px rgba(201,65,91,0.4);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .send-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 35px rgba(201,65,91,0.5);
+  }
+  .send-btn:active { transform: translateY(0); }
+  .notification {
+    background: var(--success);
+    color: white;
+    padding: 15px 25px;
+    border-radius: 50px;
+    font-size: 1.2rem;
+    margin-top: 25px;
+    opacity: 0;
+    transition: opacity 0.4s;
+    display: inline-block;
+  }
+  .notification.show { opacity: 1; }
+
+  /* ========== VIEW MESSAGES MODAL ========== */
+  .modal {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.8);
+    backdrop-filter: blur(8px);
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.4s;
+  }
+  .modal.show {
+    opacity: 1;
+    visibility: visible;
+  }
+  .modal-content {
+    background: linear-gradient(145deg, #fff5f7, #ffeef2);
+    width: 90%;
+    max-width: 600px;
+    max-height: 80vh;
+    border-radius: 40px;
+    padding: 30px;
+    border: 3px solid var(--rose);
+    box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+    overflow-y: auto;
+    position: relative;
+  }
+  .modal-close {
+    position: absolute;
+    top: 20px; left: 20px;
+    font-size: 1.8rem;
+    cursor: pointer;
+    color: var(--deep-rose);
+    width: 40px; height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: white;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+  }
+  .messages-list {
+    margin-top: 20px;
+  }
+  .message-item {
+    background: white;
+    padding: 20px;
+    border-radius: 20px;
+    margin-bottom: 15px;
+    border-right: 5px solid var(--rose);
+    font-family: 'Amiri', serif;
+    font-size: 1.2rem;
+    line-height: 1.7;
+    color: #2d0a15;
+    box-shadow: 0 5px 15px rgba(139,26,47,0.1);
+    text-align: right;
+    word-break: break-word;
+  }
+
+  /* FINAL SECTION */
+  .final-section {
+    min-height: 80vh;
+    background: radial-gradient(ellipse at center, #2a0a18 0%, #0d0007 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .final-hearts {
+    font-size: 5rem;
+    margin-bottom: 30px;
+    animation: pulse-heart 1.5s ease-in-out infinite;
+  }
+
+  .final-message {
+    font-family: 'Amiri', serif;
+    font-size: clamp(1.6rem, 5vw, 3rem);
+    color: var(--blush);
+    max-width: 700px;
+    line-height: 1.8;
+    margin-bottom: 40px;
+  }
+  .final-message .highlight {
+    color: var(--rose);
+    font-size: 1.15em;
+  }
+
+  .signature {
+    font-family: 'Amiri', serif;
+    font-style: italic;
+    font-size: 1.4rem;
+    color: rgba(201,65,91,0.8);
+    margin-top: 10px;
+  }
+
+  /* Falling petals */
+  .petal-fall {
+    position: fixed;
+    pointer-events: none;
+    z-index: 1;
+    animation: fall linear forwards;
+    opacity: 0.6;
+  }
+  @keyframes fall {
+    0% { transform: translateY(-50px) rotate(0deg); opacity: 0.6; }
+    100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* BG for light sections */
+  .light-bg-wrap {
+    background: var(--cream);
+  }
+  .rose-bg-wrap {
+    background: #fff0f3;
+  }
+
+  @media (max-width: 600px) {
+    .lock-card { padding: 40px 25px; }
+    .hero-names { font-size: 3rem; }
+    .message-container { padding: 25px; }
+    .send-btn { padding: 14px 30px; font-size: 1.1rem; }
+  }
+
+  /* Audio element hidden */
+  #bg-audio {
+    display: none;
+  }
+</style>
+</head>
+<body>
+
+<!-- Stars background -->
+<div class="stars" id="stars"></div>
+
+<!-- Hidden Audio Element -->
+<audio id="bg-audio" loop>
+  <source src="12.mp3" type="audio/mpeg">
+</audio>
+
+<!-- ====== PASSWORD PAGE (الوحيدة) ====== -->
+<div id="password-page">
+  <div class="lock-card">
+    <div class="rose-decorations" id="rose-deco"></div>
+    <span class="lock-icon">🌹</span>
+    <h1 class="lock-title">رسالة سرية</h1>
+    <p class="lock-subtitle">
+      هذه الصفحة محفوظة بقفل خاص<br>
+      أدخلي الباسورد لتفتحي قلبي 💕
+    </p>
+    <input 
+      type="password" 
+      class="password-input" 
+      id="passInput"
+      placeholder="أدخلي الرقم السري"
+      maxlength="10"
+      onkeydown="if(event.key==='Enter') checkPass()"
+      inputmode="numeric"
+    />
+    <button class="enter-btn" onclick="checkPass()">✨ افتحي قلبي ✨</button>
+    <p class="error-msg" id="errMsg">❌ الرقم خطأ، جربي تاني 💔</p>
+  </div>
+</div>
+
+<!-- ====== MAIN CONTENT (الموقع الرئيسي) ====== -->
+<div id="main-content">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="stars" id="stars2"></div>
+    <div class="hero-bg-circle"></div>
+    <div class="hero-bg-circle"></div>
+    <div class="hero-content">
+      <div class="hero-hearts">🌸 💖 🌸</div>
+      <h1 class="hero-names">
+        <span class="name-moataz">معتز</span>
+        <span class="ampersand">❤</span>
+        <span class="name-mariam">مريم</span>
+      </h1>
+      <p class="hero-tagline">
+        "أنتِ الأغنية التي يغنيها قلبي كل يوم،<br>
+        والنور الذي يجعل حياتي تستحق المعيش"
+      </p>
+    </div>
+    <div class="scroll-down" onclick="document.getElementById('sec1').scrollIntoView({behavior:'smooth'})">↓</div>
+  </section>
+
+  <!-- SECTION 1: WHY I LOVE YOU -->
+  <div class="light-bg-wrap" id="sec1">
+    <div class="section">
+      <p class="section-label">من القلب</p>
+      <h2 class="section-title">ليه بحبك يا مريم؟</h2>
+      <div class="divider"><div class="divider-line"></div><span class="divider-heart">♥</span><div class="divider-line"></div></div>
+
+      <div class="love-cards-grid">
+        <div class="love-card">
+          <span class="love-card-icon">🌙</span>
+          <h3 class="love-card-title">روحك الجميلة</h3>
+          <p class="love-card-text">
+            في روحك حاجة ما فيش كلام يوصفها. لما بشوفك بحس إن الدنيا كلها بتوقف وما فيش غيرك. 
+            قلبك الطيب ده اللي خلاني أتعلق بيك من أول يوم وما قدرتش أبعد.
+          </p>
+        </div>
+        <div class="love-card">
+          <span class="love-card-icon">⭐</span>
+          <h3 class="love-card-title">ابتسامتك</h3>
+          <p class="love-card-text">
+            ابتسامتك بتخلي قلبي يدق أسرع. بتنوري المكان اللي بتيجي فيه. 
+            حتى في أصعب أوقاتي، لما بفكر في ابتسامتك، بحس إن فيه أمل وكل حاجة تمام.
+          </p>
+        </div>
+        <div class="love-card">
+          <span class="love-card-icon">🌺</span>
+          <h3 class="love-card-title">أنتِ وطني</h3>
+          <p class="love-card-text">
+            معاكِ بحس إني في بيتي. مش محتاج مكان ولا حاجة تانية. 
+            إنتِ الأمان اللي كنت بدور عليه، والسكينة اللي ما لاقتهاش في حتة تانية.
+          </p>
+        </div>
+        <div class="love-card">
+          <span class="love-card-icon">💎</span>
+          <h3 class="love-card-title">قوتك</h3>
+          <p class="love-card-text">
+            إنتِ من أقوى الناس اللي عرفتهم في حياتي. قوتك وجمالك من جوه ده اللي خلاك مختلفة عن كل حاجة. 
+            بفخر بيكِ كل يوم وفي كل وقت.
+          </p>
+        </div>
+        <div class="love-card">
+          <span class="love-card-icon">🎵</span>
+          <h3 class="love-card-title">صوتك</h3>
+          <p class="love-card-text">
+            صوتك أحلى موسيقى. لما بتتكلمي بحس إني بسمع أجمل أغنية في العالم. 
+            ما بتعبش من سماعك ولا من التحدث معاكِ ساعات وساعات بلا توقف.
+          </p>
+        </div>
+        <div class="love-card">
+          <span class="love-card-icon">🌸</span>
+          <h3 class="love-card-title">كل تفاصيلك</h3>
+          <p class="love-card-text">
+            بحب كل حاجة فيكِ. بحب طريقتك في الكلام، وطريقتك في الضحك، وحتى لما بتزعلي، 
+            لأني عارف إن ده من حبك. كل تفصيلة فيكِ غالية على قلبي.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2: BIG DARK QUOTE -->
+  <div class="dark-section">
+    <p class="section-label">حبيبتي مريم</p>
+    <p class="big-quote">
+      "لو الدنيا كلها اتجمعت في حاجة واحدة، 
+      هتكوني إنتِ. لأنك إنتِ كل حاجة — 
+      الأحلام، والسلام، والسعادة، والبيت. 
+      معتز ما بيحب في الدنيا حاجة زيّك."
+    </p>
+    <div class="divider"><div class="divider-line" style="background: linear-gradient(to right, transparent, rgba(201,65,91,0.6), transparent);"></div><span class="divider-heart" style="color:var(--rose);">♥</span><div class="divider-line" style="background: linear-gradient(to right, transparent, rgba(201,65,91,0.6), transparent);"></div></div>
+  </div>
+
+  <!-- SECTION 3: MOMENTS -->
+  <div class="rose-bg-wrap">
+    <div class="section">
+      <p class="section-label">ذكريات</p>
+      <h2 class="section-title">كل لحظة معاكِ نعمة</h2>
+      <div class="divider"><div class="divider-line"></div><span class="divider-heart">♥</span><div class="divider-line"></div></div>
+
+      <div class="love-cards-grid">
+        <div class="love-card">
+          <span class="love-card-icon">🌅</span>
+          <h3 class="love-card-title">الصبح</h3>
+          <p class="love-card-text">
+            أول ما بصحى، بيجيلي في بالي. يوم جديد وإنتِ أول فكرة. 
+            ده مش مجرد صدفة، ده لأن قلبي مسجّل اسمك من أول لحظة حبيتك فيها.
+          </p>
+        </div>
+        <div class="love-card">
+          <span class="love-card-icon">🌃</span>
+          <h3 class="love-card-title">الليل</h3>
+          <p class="love-card-text">
+            قبل ما أنام، بحكيلك في سري كل اللي في قلبي. الليل بيعرف أسرار حبي ليكِ 
+            اللي ما قدرتش أقولها، بس قلبي بيبعتهالك كل ليلة.
+          </p>
+        </div>
+        <div class="love-card">
+          <span class="love-card-icon">🌧️</span>
+          <h3 class="love-card-title">في الصعب</h3>
+          <p class="love-card-text">
+            في أصعب أيامي، بفكر فيكِ وبقوى. إنتِ السبب اللي بيخليني أكمل وأكون أحسن نسخة من نفسي. 
+            حبك ده طاقة مش بتخلص.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 4: PROMISES -->
+  <div class="light-bg-wrap">
+    <div class="section">
+      <p class="section-label">من معتز لمريم</p>
+      <h2 class="section-title">وعودي الصادقة ليكِ 💍</h2>
+      <div class="divider"><div class="divider-line"></div><span class="divider-heart">♥</span><div class="divider-line"></div></div>
+
+      <div class="promises-list">
+        <div class="promise-item">
+          <div class="promise-number">١</div>
+          <p class="promise-text">هكون دايماً جنبك، في وقت الضحكة وفي وقت الدموع. ما هسيبكِ تواجهي أي حاجة لوحدك.</p>
+        </div>
+        <div class="promise-item">
+          <div class="promise-number">٢</div>
+          <p class="promise-text">هحبك كل يوم بطريقة جديدة. الحب مش بس كلام، ده أفعال — وهثبتلك كل يوم.</p>
+        </div>
+        <div class="promise-item">
+          <div class="promise-number">٣</div>
+          <p class="promise-text">أحلامك هتبقى أحلامي. اللي بتحلمي بيه أنا هسعى ليه وهدعمك توصلي له مهما كان.</p>
+        </div>
+        <div class="promise-item">
+          <div class="promise-number">٤</div>
+          <p class="promise-text">هخليكِ دايماً تحسي إنك الأهم. لأنك فعلاً الأهم في حياتي وما فيش حاجة بتتغير ده.</p>
+        </div>
+        <div class="promise-item">
+          <div class="promise-number">٥</div>
+          <p class="promise-text">هضحك معاكِ في أجمل اللحظات، وهعدّي معاكِ الأوقات الصعبة ويدنا في إيد.</p>
+        </div>
+        <div class="promise-item">
+          <div class="promise-number">٦</div>
+          <p class="promise-text">هبقى البيت اللي بترجعي ليه دايماً. البيت مش حيطان وسقف، البيت هو إنك تحسي بالأمان — وده هكونه ليكِ.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 5: DARK POETIC -->
+  <div class="dark-section">
+    <p class="section-label">شعر من قلبي</p>
+    <p class="big-quote">
+      "يا مريم يا أحلى من الأحلام،<br>
+      روحك في قلبي زي الفجر الصافي.<br>
+      كل ما بعيد عنك بحس بالظلام،<br>
+      وكل ما بلاقيكِ بكمل ونافي.<br>
+      إنتِ الكلام اللي ما اتقالش قبل،<br>
+      وإنتِ الحب اللي ما اتشافش قبل."
+    </p>
+  </div>
+
+  <!-- SECTION 6: THINGS ABOUT MARIAM -->
+  <div class="rose-bg-wrap">
+    <div class="section">
+      <p class="section-label">حاجات بحبها فيكِ</p>
+      <h2 class="section-title">١٠٠ حاجة بحبها فيكِ</h2>
+      <div class="divider"><div class="divider-line"></div><span class="divider-heart">♥</span><div class="divider-line"></div></div>
+
+      <div class="love-cards-grid">
+        <div class="love-card">
+          <span class="love-card-icon">😊</span>
+          <h3 class="love-card-title">ضحكتك</h3>
+          <p class="love-card-text">ضحكتك بتشفي أي حزن. لما بتضحكي بحس إن كل حاجة في الكون تمام وما محتاج حاجة تانية.</p>
+        </div>
+        <div class="love-card">
+          <span class="love-card-icon">💪</span>
+          <h3 class="love-card-title">إصرارك</h3>
+          <p class="love-card-text">إصرارك على اللي بتحبي يخليني أفخر بيكِ أكتر. إنتِ مش بس جميلة من برا — جميلة من جوه برضو.</p>
+        </div>
+        <div class="love-card">
+          <span class="love-card-icon">🤍</span>
+          <h3 class="love-card-title">طيبتك</h3>
+          <p class="love-card-text">قلبك الطيب ده هدية نادرة في الدنيا دي. طيبتك بتوصلني حتى من غير ما تتكلمي.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== NEW MESSAGE FROM MARIAM SECTION ========== -->
+  <div class="message-section">
+    <div class="message-container">
+      <h2 class="message-title">💌 أرسلي رسالة من قلبك</h2>
+      <p class="message-sub">يا مريم.. اكتبي كلماتك لمعتز، وهو هيشوفها بحب ❤️</p>
+      <textarea id="messageInput" class="message-textarea" placeholder="اكتبي رسالتك هنا..."></textarea>
+      <div>
+        <button class="send-btn" onclick="sendMessage()">
+          <span>✈️</span> أرسلي الرسالة
+        </button>
+      </div>
+      <div id="notification" class="notification">✅ تم إرسال رسالتك إلى معتز!</div>
+    </div>
+  </div>
+
+  <!-- FINAL SECTION -->
+  <div class="final-section">
+    <div class="stars" id="stars3"></div>
+    <div class="final-hearts" id="finalHeart">💖</div>
+    <p class="final-message">
+      يا مريم... إنتِ <span class="highlight">أغلى حاجة</span> عندي.<br>
+      حبك <span class="highlight">مش بيتغير</span> ومش بيقل.<br>
+      كل يوم بيزيد وبيكبر.<br>
+      <br>
+      بحبك من قلبي كله، من روحي كلها، من أعماقي.<br>
+      <span class="highlight">أنا معتز، وإنتِ مريمتي للأبد.</span>
+    </p>
+    <p class="signature">— معتز ❤️ مريم —</p>
+  </div>
+</div>
+
+<!-- ========== MODAL TO VIEW MESSAGES (بتظهر لما تدخل 0112) ========== -->
+<div id="messageModal" class="modal">
+  <div class="modal-content">
+    <div class="modal-close" onclick="closeMessageModal()">✕</div>
+    <h2 style="font-family: 'Amiri', serif; color: var(--deep-rose); margin-bottom: 20px;">💬 رسائل مريم لمعتز</h2>
+    <div id="messagesList" class="messages-list">
+      <!-- Messages will appear here -->
+    </div>
+    <div id="noMessages" style="color: #7a4b5a; font-size: 1.2rem; padding: 20px; text-align: center;">
+      مفيش رسايل وصلت لحد دلوقتي
+    </div>
+  </div>
+</div>
+
+<script>
+// Global array to store messages
+let mariamMessages = [];
+
+// Generate stars
+function makeStars(container, count) {
+  for (let i = 0; i < count; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    s.style.cssText = `
+      left:${Math.random()*100}%;
+      top:${Math.random()*100}%;
+      --d:${1.5 + Math.random()*3}s;
+      animation-delay:${Math.random()*3}s;
+      width:${1+Math.random()*2}px;
+      height:${1+Math.random()*2}px;
+    `;
+    container.appendChild(s);
+  }
+}
+makeStars(document.getElementById('stars'), 150);
+
+// Generate falling petals in lock card
+function makePetals() {
+  const deco = document.getElementById('rose-deco');
+  for (let i = 0; i < 8; i++) {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.style.cssText = `left:${Math.random()*90}%;--d:${3+Math.random()*4}s;animation-delay:${Math.random()*4}s;`;
+    deco.appendChild(p);
+  }
+}
+makePetals();
+
+// MAIN PASSWORD CHECK (الوظيفة الجديدة)
+function checkPass() {
+  const val = document.getElementById('passInput').value.trim();
+  const err = document.getElementById('errMsg');
+  
+  if (val === '1108') {
+    // باسورد مريم: يفتح الموقع الرئيسي
+    document.getElementById('password-page').classList.add('hidden');
+    const main = document.getElementById('main-content');
+    main.classList.add('visible');
+    
+    // Play audio automatically after password
+    const audio = document.getElementById('bg-audio');
+    audio.play().catch(e => console.log("Audio play failed:", e));
+    
+    setTimeout(() => {
+      makeStars(document.getElementById('stars2'), 100);
+      makeStars(document.getElementById('stars3'), 100);
+      startPetals();
+    }, 100);
+  } 
+  else if (val === '0112') {
+    // باسورد معتز: يفتح نافذة الرسائل مباشرة
+    openMessageModal();
+    err.classList.remove('show'); // إخفاء أي رسالة خطأ
+    document.getElementById('passInput').style.borderColor = 'rgba(201,65,91,0.4)';
+  }
+  else {
+    // باقي الباسوردات: خطأ
+    err.classList.add('show');
+    document.getElementById('passInput').style.borderColor = '#ff4466';
+    setTimeout(() => {
+      err.classList.remove('show');
+      document.getElementById('passInput').style.borderColor = 'rgba(201,65,91,0.4)';
+    }, 2500);
+  }
+}
+
+// Falling petals on main page
+function startPetals() {
+  setInterval(() => {
+    const p = document.createElement('div');
+    p.className = 'petal-fall';
+    p.textContent = ['🌸','💕','🌹','💖','✨','🌺'][Math.floor(Math.random()*6)];
+    p.style.cssText = `
+      left:${Math.random()*100}vw;
+      top:-50px;
+      font-size:${1+Math.random()*1.5}rem;
+      animation-duration:${5+Math.random()*5}s;
+    `;
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 12000);
+  }, 800);
+}
+
+// Heart beat on final
+const fh = document.getElementById('finalHeart');
+if (fh) {
+  let big = false;
+  setInterval(() => {
+    fh.style.transform = big ? 'scale(1)' : 'scale(1.2)';
+    big = !big;
+  }, 750);
+}
+
+// ========== FUNCTIONS FOR MESSAGE SYSTEM ==========
+
+// Send message from Mariam
+function sendMessage() {
+  const messageInput = document.getElementById('messageInput');
+  const message = messageInput.value.trim();
+  
+  if (message === '') {
+    alert('يا مريم.. اكتبي رسالة حلوة لمعتز 💕');
+    return;
+  }
+  
+  // Add to messages array
+  const date = new Date();
+  const formattedDate = `${date.getDate()}/${date.getMonth()+1}/${date.getFullYear()} - ${date.getHours()}:${String(date.getMinutes()).padStart(2, '0')}`;
+  mariamMessages.push({
+    text: message,
+    date: formattedDate
+  });
+  
+  // Clear input
+  messageInput.value = '';
+  
+  // Show notification
+  const notification = document.getElementById('notification');
+  notification.classList.add('show');
+  setTimeout(() => {
+    notification.classList.remove('show');
+  }, 3000);
+  
+  // Save to localStorage so messages persist
+  localStorage.setItem('mariamMessages', JSON.stringify(mariamMessages));
+}
+
+// Load messages from localStorage on page load
+function loadMessages() {
+  const saved = localStorage.getItem('mariamMessages');
+  if (saved) {
+    try {
+      mariamMessages = JSON.parse(saved);
+    } catch(e) {
+      mariamMessages = [];
+    }
+  }
+}
+
+// Open modal to view messages (for Moataz) - بدون باسورد تاني
+function openMessageModal() {
+  const modal = document.getElementById('messageModal');
+  const messagesList = document.getElementById('messagesList');
+  const noMessages = document.getElementById('noMessages');
+  
+  if (mariamMessages.length === 0) {
+    messagesList.innerHTML = '';
+    noMessages.style.display = 'block';
+  } else {
+    noMessages.style.display = 'none';
+    
+    // Build messages HTML
+    let html = '';
+    mariamMessages.slice().reverse().forEach(msg => {
+      html += `
+        <div class="message-item">
+          <div style="color: var(--rose); font-size: 0.85rem; margin-bottom: 5px;">📅 ${msg.date}</div>
+          ${msg.text}
+        </div>
+      `;
+    });
+    messagesList.innerHTML = html;
+  }
+  
+  modal.classList.add('show');
+}
+
+// Close modal
+function closeMessageModal() {
+  document.getElementById('messageModal').classList.remove('show');
+}
+
+// Initialize
+loadMessages();
+
+</script>
+</body>
+</html>
